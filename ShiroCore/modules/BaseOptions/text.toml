@@ -1,0 +1,8 @@
+[confirm]
+interrupted = "[bold red]Прервано пользователем.[/bold red]"
+message = "[bold green]Продолжить? (y/n):[/bold green] "
+
+
+[continue]
+message = """[blink bold green]Нажмите ENTER, чтобы продолжить...\
+[/blink bold green]"""

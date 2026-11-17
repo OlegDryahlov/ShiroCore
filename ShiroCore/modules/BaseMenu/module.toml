@@ -1,0 +1,8 @@
+[module]
+name = "BaseMenu"
+type = "menu"
+version = "1.0.0"
+
+
+[schema]
+version = 1

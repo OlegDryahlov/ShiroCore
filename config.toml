@@ -1,0 +1,11 @@
+[text]
+save_text_to_file = true
+text_file_path = ["debug", "text.toml"]
+
+
+[logging]
+console = false
+files = ["debug", "logs", "ShiroCore.txt"]
+format = "{time:HH:mm:ss} | {level: <8} | {message}"
+level = "DEBUG"
+rotation = "24h"
