@@ -2,7 +2,9 @@
 
 from rich import print
 
-from . import about, exit_
+from . import about
+from . import exit_
+from modules.BaseBanner import BaseBanner
 from utils.text import get_text
 from utils.text import clear
 
@@ -24,12 +26,19 @@ class Handler:
         Returns:
             Handler: Объект класса.
         """
-        self.__error: bool = False
+        self.__banner = BaseBanner(banner=t("banner"))
+        self.__error: str | None = None
         self.__modules: list = [
             *modules,
             about.Handler,
             exit_.Handler
         ]
+        self.__message = t("message").format(
+            modules="\n".join([
+                t("option").format(i=i, button=module().button)
+                for i, module in enumerate(self.__modules, start=1)
+            ])
+        )
 
     def __get_user_input(self) -> int | None:
         """Запрашивает у пользователя ввод номера модуля для запуска.
@@ -59,34 +68,8 @@ class Handler:
 
         # # В случае, если введённое число не удовлетворяет условие
         # Или был введён некоректный тип данных
-        self.__error = True
+        self.__error = t("input.error").format(length=len(self.__modules))
         return None
-
-    def __show_error(self) -> None:
-        """
-        Выводит сообщение об ошибке.
-
-        В случае, если флаг self.__error имеет значение True выводит сообщение
-        об ошибке и присваивает флагу значение False.
-        """
-        if not self.__error:
-            return
-
-        print(t("delimiter.error"))
-        print(t("input.error").format(length=len(self.__modules)))
-        print(t("delimiter.error"))
-        self.__error = False
-
-    def __show_modules_list(self) -> None:
-        """Выводит польователю список доступных для запуска модулей."""
-        print(t("options.message"), end="\n\n")
-
-        for i, module in enumerate(self.__modules):
-            option: str = t("options.option").format(
-                i=(i + 1),
-                button=module().button
-            )
-            print(option)
 
     def show(self) -> None:
         """Запуск модуля."""
@@ -94,32 +77,22 @@ class Handler:
         while True:
             clear()
 
-            # # Выводит баннер приложения и разделитель
-            print()
-            print(t("banner"))
-            print(t("delimiter.base"))
+            # # Выводит баннер приложения
+            self.__banner.show(
+                error=self.__error,
+                message=self.__message
+            )
 
-            # # Вывод доступных для запуска модулей приложения
-            self.__show_modules_list()
-
-            # # Выводит текст ошибки в случае некорректного ввода
-            # # в предыдущем цикле работы функции
-            if self.__error:
-                self.__show_error()
-            else:
-                print(t("delimiter.base"))
-
-            # # Запрос у пользователя ввода номера модуля для запуска
-            input_: int = self.__get_user_input()
-
-            # # Пользователь ввёл некорректное значение
-            # Позволяет вывести текст ошибки после списка доступных модулей
-            # и перед запросом ввода у пользователя
-            if input_ is None:
+            # # Запрашивает у пользователя номер модуля для запуска
+            option: int | None = self.__get_user_input()
+            if option is None:
                 continue
 
-            # # Очищает вывод приложения перед запуском мудуля
+            # # Очищает сообщение об ошибке перед запуском модуля
+            self.__error = None
+
+            # # Очищает вывод в терминал перед запуском мудуля
             clear()
 
             # # Запуск модуля согласно выбора пользователя
-            self.__modules[input_ - 1]().show()
+            self.__modules[option - 1]().show()

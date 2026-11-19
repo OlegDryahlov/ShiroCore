@@ -10,7 +10,7 @@ from utils.text import get_text
 
 def t(text: str) -> dict | str:
     """Получает текст из текстовых данных приложения согласно "text.toml"."""
-    return get_text(f"BaseMenu.handler.exit.{text}")
+    return get_text(f"BaseMenu.{text}")
 
 
 class Handler:
@@ -18,10 +18,10 @@ class Handler:
     @property
     def button(self) -> str:
         """Текст кнопки подмодуля."""
-        return t("button")
+        return t("exit.button")
 
     def show(self) -> None:
         """Запуск подмодуля."""
         logger.info("Выход из приложения.")  # Логирование
-        print(t("message"))
+        print(t("exit.message"))
         sys.exit()
