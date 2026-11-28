@@ -6,12 +6,16 @@
 повторный ввод.
 """
 
-from typing import Iterable
+from typing import Final, Iterable
 
+from loguru import logger
 from rich import print
 
 from .input_num import input_num
 from utils.text import get_text
+
+
+log: Final = logger.bind(tag="BASEINPUTHANDLER")  # Настрока тега логирования
 
 
 def t(text: str) -> dict | str:
@@ -29,6 +33,9 @@ def input_option(message: str, options: Iterable[str]) -> int:
     Returns:
         int: Номер опции, выбранный пользователем. (Не индекс!)
     """
+    # Логирование
+    log.trace("Запрашиваю у пользователь выбор опции из списка.")
+
     # * Вывод заголовка и списка доступных опций
     print(message, end="\n\n")
     for i, option in enumerate(options, start=1):

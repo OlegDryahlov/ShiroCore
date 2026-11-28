@@ -1,5 +1,8 @@
 """Базовый модуль меню для ShiroCore."""
 
+from typing import Final
+
+from loguru import logger
 from rich import print
 
 from . import about
@@ -7,6 +10,12 @@ from . import exit_
 from modules.BaseBanner import BaseBanner
 from utils.text import get_text
 from utils.text import clear
+
+
+# TODO: При получении текстов кнопок в self.__message убрать инициализацию
+#       модулей (button=module().button).
+
+log: Final = logger.bind(tag="BASEMENU")  # Настрока тега логирования
 
 
 def t(text: str) -> str | dict:
@@ -26,6 +35,7 @@ class Handler:
         Returns:
             Handler: Объект класса.
         """
+        log.debug("Инициализация базового меню \"Base Menu\".")  # Логирование
         self.__banner = BaseBanner(banner=t("banner"))
         self.__error: str | None = None
         self.__modules: list = [
@@ -50,6 +60,9 @@ class Handler:
             int | None: Номер модуля если пользователь ввёл корректное число.
                 None в случае, если пользователь ввёл некорректное значение.
         """
+        # Логирование
+        log.trace("Запрашиваю у пользователя номер модуля для запуска.")
+
         # # Выводит сообщение с запросом о вводе номера модуля
         print(t("input.message"), end="")
 
@@ -67,12 +80,15 @@ class Handler:
             pass
 
         # # В случае, если введённое число не удовлетворяет условие
-        # Или был введён некоректный тип данных
+        # # Или был введён некоректный тип данных
+        log.trace("Некорректный ввод пользователя.")  # Логирование
         self.__error = t("input.error").format(length=len(self.__modules))
         return None
 
     def show(self) -> None:
         """Запуск модуля."""
+        log.trace("Запуск BaseMenu.")  # Логирование
+
         # # Бесконечный цикл работы меню приложения
         while True:
             clear()
@@ -94,5 +110,8 @@ class Handler:
             # # Очищает вывод в терминал перед запуском мудуля
             clear()
 
+            module: "Handler" = self.__modules[option - 1]
+            log.trace(f"Запуск модуля: {str(module)}")  # Логирование
+
             # # Запуск модуля согласно выбора пользователя
-            self.__modules[option - 1]().show()
+            module().show()

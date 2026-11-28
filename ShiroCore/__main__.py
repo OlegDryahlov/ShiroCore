@@ -10,9 +10,14 @@ GitHub: https://github.com/OlegDryahlov/ShiroCore
 Лицензия: MIT License
 """
 
+from typing import Final
+
 from loguru import logger
 
 import setup
+
+
+log: Final = logger.bind(tag="CORE")  # Настрока тега логирования
 
 
 def main() -> None:
@@ -25,7 +30,7 @@ def main() -> None:
     # файл "modules.__init__.py" был заново сгенерирован
     from modules import menu
 
-    logger.info("Настройка завершена, запуск ShiroCore.")  # Логирование
+    log.info("Настройка завершена, запуск ShiroCore.")  # Логирование
     menu.show()
 
 
@@ -35,9 +40,9 @@ if __name__ == "__main__":
 
     except KeyboardInterrupt:
         # Логирование
-        logger.info("Выход: Прервано пользователем (KeyboardInterrupt).")
+        log.info("Выход: Прервано пользователем (KeyboardInterrupt).")
         print("Выход: Прервано пользователем (KeyboardInterrupt)")
 
     except Exception as e:
-        logger.error(f"Выход: Неизвестная ошибка: {repr(e)}.")  # Логирование
+        log.error(f"Выход: Неизвестная ошибка: {repr(e)}.")  # Логирование
         print(f"Выход: Неизвестная ошибка ({repr(e)}).")

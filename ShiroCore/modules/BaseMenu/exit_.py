@@ -1,11 +1,15 @@
 """Подмодуль, позволяющий пользователю закрыть приложение."""
 
 import sys
+from typing import Final
 
 from loguru import logger
 from rich import print
 
 from utils.text import get_text
+
+
+log: Final = logger.bind(tag="BASEMENU")  # Настрока тега логирования
 
 
 def t(text: str) -> dict | str:
@@ -18,10 +22,13 @@ class Handler:
     @property
     def button(self) -> str:
         """Текст кнопки подмодуля."""
+        log.debug(  # Логирование
+            "Инициализация подмодуля \"Exit\" базового меню \"Base Menu\"."
+        )
         return t("exit.button")
 
     def show(self) -> None:
         """Запуск подмодуля."""
-        logger.info("Выход из приложения.")  # Логирование
+        log.info("Выход из приложения.")  # Логирование
         print(t("exit.message"))
         sys.exit()

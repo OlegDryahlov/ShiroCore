@@ -1,11 +1,15 @@
 """Собирает данные установленных модулей."""
 
 from pathlib import Path
+from typing import Final
 
 from loguru import logger
 
 from ._load_schema import load_schema_1
 from utils.file import load_file
+
+
+log: Final = logger.bind(tag="SETUP")  # Настрока тега логирования
 
 
 def load_modules_data(modules_dirs: list[Path]) -> list[dict]:
@@ -20,14 +24,13 @@ def load_modules_data(modules_dirs: list[Path]) -> list[dict]:
     Returns:
         list[dict]: Список данных загруженных модулей.
     """
-    logger.debug("Загружаю данные установленных модулей.")  # Логирование
+    log.debug("Загружаю данные установленных модулей.")  # Логирование
 
     modules_data: list[dict] = []
 
     for module_path in modules_dirs:
 
-        # Логирование
-        logger.trace(f"Загружаю данные модуля: {module_path.name}")
+        log.trace(f"Загружаю данные модуля: {module_path.name}")  # Логирование
 
         # # Загружает данные модуля из файла "module.toml"
         module_data_path: Path = module_path / "module.toml"
@@ -50,18 +53,18 @@ def load_modules_data(modules_dirs: list[Path]) -> list[dict]:
 
         # ! Если указана неподдерживаемая схема - модуль не будет загружен
         if data is None:
-            log: str = f"Модуль \"{module_path.name}\" имеет неподдерживаемую \
-                версию схемы и не будет загружен."
-            logger.error(log)  # Логирование
+            text: str = f"Модуль \"{module_path.name}\" имеет \
+                неподдерживаемую версию схемы и не будет загружен."
+            log.error(text)  # Логирование
             continue
 
         # # Загружает текстовые файлы приложения
         text_path: Path = module_path / "text.toml"
         if text_path.is_file():
-            logger.trace("Загружаю тектовый файл модуля.")  # Логирование
+            log.trace("Загружаю тектовый файл модуля.")  # Логирование
             data["text"] = load_file(file_path=text_path)
 
-        logger.trace("Данные модуля успешно загружены.")  # Логирование
+        log.trace("Данные модуля успешно загружены.")  # Логирование
         modules_data.append(data)
 
     return modules_data

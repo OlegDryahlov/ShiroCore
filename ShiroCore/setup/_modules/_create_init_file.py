@@ -1,9 +1,14 @@
 """Генерирует файл modules.__init__.py согласно дата-файлов модулей."""
 
+from typing import Final
+
 from loguru import logger
 
 from config import App
 from utils import file
+
+
+log: Final = logger.bind(tag="SETUP")  # Настрока тега логирования
 
 
 def create_init_file(modules_data: list[dict]) -> None:
@@ -13,7 +18,7 @@ def create_init_file(modules_data: list[dict]) -> None:
         modules_data (list[dict]): Список данных модулей.
     """
     # Логирование
-    logger.debug(f"Генерирую файл инициализации: \"{App.modules_init_path}\".")
+    log.debug(f"Генерирую файл инициализации: \"{App.modules_init_path}\".")
 
     import_menu: str = ""
     import_modules: list[str] = []
@@ -53,7 +58,7 @@ def create_init_file(modules_data: list[dict]) -> None:
         if i["type"] == "module"
     ]
 
-    logger.trace("Содержимое файла сгенерировано.")  # Логирование
+    log.trace("Содержимое файла сгенерировано.")  # Логирование
 
     # # Запись в файл "__init__.py"
     file_data: str = base["file"].format(
@@ -64,4 +69,4 @@ def create_init_file(modules_data: list[dict]) -> None:
     )
     file.write_file(file_data=file_data, file_path=App.modules_init_path)
 
-    logger.trace("Файл успешно создан и записан.")  # Логирование
+    log.trace("Файл успешно создан и записан.")  # Логирование

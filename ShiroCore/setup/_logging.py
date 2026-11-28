@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
 """Настройка логирования приложения."""
 
 import sys
+from typing import Final
 
 from loguru import logger
 
@@ -35,4 +35,8 @@ def setup() -> None:
             sink=sys.stdout
         )
 
-    logger.debug("Логирование настроено.")  # Логирование
+    # # Устанавливает тег по умолчанию
+    logger.configure(extra={"tag": Logging.default_tag})
+
+    log: Final = logger.bind(tag="SETUP")  # Настрока тега логирования
+    log.debug("Логирование настроено.")  # Логирование

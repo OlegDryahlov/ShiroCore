@@ -3,10 +3,13 @@
 import json
 from io import TextIOWrapper
 from pathlib import Path
-from typing import Any
+from typing import Any, Final
 
 import tomli_w
 from loguru import logger
+
+
+log: Final = logger.bind(tag="UTILS")  # Настрока тега логирования
 
 
 def write_file(file_data: Any, file_path: Path, mode: str = "w") -> None:
@@ -18,7 +21,7 @@ def write_file(file_data: Any, file_path: Path, mode: str = "w") -> None:
         mode (str, optional): Режим записи Python file.write().
             По умолчанию - "w".
     """
-    logger.trace(f"Записываю данные в файл: \"{file_path}\".")  # Логирование
+    log.trace(f"Записываю данные в файл: \"{file_path}\".")  # Логирование
 
     # # Открывает файл для записи
     file: TextIOWrapper = open(encoding="utf-8", file=file_path, mode=mode)

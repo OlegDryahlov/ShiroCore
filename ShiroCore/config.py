@@ -24,7 +24,7 @@ class App:  # # Настройки приложения
     modules_init_path: Path = modules_path / "__init__.py"
 
     # * Версия приложения
-    version: str = "1.0.0"
+    version: str = "1.0.1"
 
 
 # # Настройки по умолчанию
@@ -35,13 +35,17 @@ class DefaultLogging:
     # * Выводить ли логи приложения в терминал
     console: bool = False
 
+    # * Тег по умолчанию, если не указан иной
+    default_tag: str = "NONE"
+
     # * Путь к файлам с логами приложения
     file_path: Path = App.path.joinpath(
         *["debug", "logs", "logs_ShiroCore.txt"]
     )
 
     # * Формат сообщений логов
-    format_: str = "{time:HH:mm:ss} | {level: <8} | {module} | {message}"
+    format_: str = "{time:HH:mm:ss} | {extra[tag]: <8} | {level: <8} | " \
+        "{module} | {message}"
 
     # * Минимальный уровень сообщения для записи в файл
     level: str = "INFO"
@@ -71,6 +75,7 @@ class DefaultText:
 @dataclass  # # Настройки логирования
 class Logging:
     console: bool
+    default_tag: str
     file_path: Path
     format_: str
     level: str

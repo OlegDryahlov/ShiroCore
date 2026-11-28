@@ -5,9 +5,15 @@
 и / или сообщение об ошибке.
 """
 
+from typing import Final as Final
+
+from loguru import logger as logger
 from rich import print
 
-from utils.text import clear, get_text
+from utils.text import get_text
+
+
+log: Final = logger.bind(tag="BASEBANNER")  # Настрока тега логирования
 
 
 def t(text: str) -> str | dict:
@@ -27,6 +33,10 @@ class BaseBanner:
         Returns:
             BaseBanner: Объект класса.
         """
+        log.debug(  # Логирование
+            "Инициализация класса \"BaseBanner\" " \
+            "базовой утилиты \"Base Banner\"."
+        )
         self.__banner: str | None = banner
 
     @property
@@ -52,17 +62,23 @@ class BaseBanner:
             message (str | None, optional): Текст сообщения.
                 По умолчанию - None.
         """
+        text: str = f"Вывожу баннер с настройками: " \
+            f"error={error is not None}, message={message is not None}"
+        log.trace(text)  # Логирование
+
         # # Выводит баннер
         print()
         print(self.__banner)
 
         # # Выводит сообщение, если указано
         if message is not None:
+            log.trace("Вывожу сообщение к баннеру.")  # Логирование
             print(t("delimiter.base"))
             print(message)
 
         # # Выводит сообщение ошибки, если указано
         if error is not None:
+            log.trace("Вывожу сообщение об ошибке к баннеру.")  # Логирование
             print(t("delimiter.error"))
             print(error)
             print(t("delimiter.error"))
