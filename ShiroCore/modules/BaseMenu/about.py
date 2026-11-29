@@ -1,4 +1,4 @@
-"""Подмодуль, выводящий информацию о модуле Shiro Core Menu."""
+"""Подмодуль, выводящий информацию о модуле BaseMenu."""
 
 from typing import Final
 
@@ -19,6 +19,9 @@ def t(text: str) -> dict | str:
 
 
 class Handler:
+    """Подмодуль, выводящий информацию о модуле BaseMenu."""
+
+    button: str = t("about.button")
 
     def __init__(self) -> "Handler":
         """Инициализация подмодуля."""
@@ -26,11 +29,6 @@ class Handler:
             "Инициализация подмодуля \"About\" базвого меню \"Base Menu\"."
         )
         self.__banner = BaseBanner(banner=t("banner"))
-
-    @property
-    def button(self) -> str:
-        """Текст кнопки подмодуля."""
-        return t("about.button")
 
     def show(self) -> None:
         """Запуск подмодуля."""

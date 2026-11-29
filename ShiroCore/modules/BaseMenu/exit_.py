@@ -18,14 +18,15 @@ def t(text: str) -> dict | str:
 
 
 class Handler:
+    """Подмодуль, позволяющий пользователю закрыть приложение."""
 
-    @property
-    def button(self) -> str:
-        """Текст кнопки подмодуля."""
+    button: str = t("exit.button")
+
+    def __init__(self) -> "Handler":
+        """Инициализация подмодуля."""
         log.debug(  # Логирование
             "Инициализация подмодуля \"Exit\" базового меню \"Base Menu\"."
         )
-        return t("exit.button")
 
     def show(self) -> None:
         """Запуск подмодуля."""

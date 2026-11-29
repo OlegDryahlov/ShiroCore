@@ -12,9 +12,6 @@ from utils.text import get_text
 from utils.text import clear
 
 
-# TODO: При получении текстов кнопок в self.__message убрать инициализацию
-#       модулей (button=module().button).
-
 log: Final = logger.bind(tag="BASEMENU")  # Настрока тега логирования
 
 
@@ -45,7 +42,7 @@ class Handler:
         ]
         self.__message = t("message").format(
             modules="\n".join([
-                t("option").format(i=i, button=module().button)
+                t("option").format(i=i, button=module.button)
                 for i, module in enumerate(self.__modules, start=1)
             ])
         )
