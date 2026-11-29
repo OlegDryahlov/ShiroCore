@@ -9,12 +9,10 @@ import tomli
 from loguru import logger
 
 
-# TODO: Переименовать load_file(...) в read_file(...)
-
 log: Final = logger.bind(tag="UTILS")  # Настрока тега логирования
 
 
-def load_file(file_path: Path) -> dict | str:
+def read_file(file_path: Path) -> dict | str:
     """
     Загружает данные из файла по переданному пути.
 

@@ -3,13 +3,13 @@
 from . import _logging
 from . import _text
 from config import App
-from utils.file import load_file
+from utils.file import read_file
 
 
 def setup() -> None:
     """Загружает и настраивает данные из файла конфигурации "config.toml"."""
     # # Загружает данные из файла конфигурации "config.toml"
-    config: dict = load_file(file_path=App.config_path)
+    config: dict = read_file(file_path=App.config_path)
     
     # # Настраивает конфигурацию логирования утилиты
     _logging.setup(config=config.get("logging", {}))

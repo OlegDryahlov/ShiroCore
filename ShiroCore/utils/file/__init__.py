@@ -7,5 +7,5 @@
 # TODO: Добавить поддержку INI-файлов.
 
 
-from ._load_file import load_file  # noqa: F401
+from ._read_file import read_file  # noqa: F401
 from ._write_file import write_file  # noqa: F401

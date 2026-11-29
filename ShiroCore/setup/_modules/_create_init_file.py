@@ -25,7 +25,7 @@ def create_init_file(modules_data: list[dict]) -> None:
     import_utils: list[str] = []
 
     # # Шаблоны для файла "__init__.py"
-    base: dict = file.load_file(file_path=App.modules_init_base_path)
+    base: dict = file.read_file(file_path=App.modules_init_base_path)
 
     # # Заполнение данных для файла
     for module in modules_data:
