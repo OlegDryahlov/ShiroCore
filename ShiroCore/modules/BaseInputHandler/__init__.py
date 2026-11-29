@@ -15,8 +15,6 @@ from .input_num import input_num  # noqa: F401
 from .input_option import input_option  # noqa: F401
 
 
-# TODO: Логирование для каждой отдельной утилиты.
-
 # Настрока тега логирования
 _log: _Final = _logger.bind(tag="BASEINPUTHANDLER")
 
