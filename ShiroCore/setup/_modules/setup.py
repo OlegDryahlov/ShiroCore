@@ -1,8 +1,7 @@
 """Настраивает модули приложения."""
 
-# TODO: Реализовать проверку зависимостей
-
 from pathlib import Path
+from typing import Final
 
 from loguru import logger
 
@@ -12,9 +11,14 @@ from ._process_text_data import process_text_data
 from config import App
 
 
+# TODO: Реализовать проверку зависимостей
+
+log: Final = logger.bind(tag="SETUP")  # Настрока тега логирования
+
+
 def setup() -> None:
     """Загружает и настраивает установленные модули приложения."""
-    logger.trace("Настраиваю модули приложения.")  # Логирование
+    log.trace("Настраиваю модули приложения.")  # Логирование
 
     # # Пути к директориям модулей приложения
     # Модуль должен быть директорией и содержать файл "module.toml"
@@ -33,4 +37,4 @@ def setup() -> None:
     # # Обрабатывает текстовые данные модулей и сохраняет их в конфигурацию
     process_text_data(modules_data=modules_data)
 
-    logger.debug("Модули приложения загружены и настроены.")  # Логирование
+    log.debug("Модули приложения загружены и настроены.")  # Логирование

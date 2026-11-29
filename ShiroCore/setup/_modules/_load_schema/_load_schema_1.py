@@ -1,8 +1,13 @@
 """Загружает данные модуля по схеме первой версии."""
 
+from typing import Final
+
 from pathlib import Path
 
 from loguru import logger
+
+
+log: Final = logger.bind(tag="SETUP")  # Настрока тега логирования
 
 
 def load_schema_1(module_data: dict, module_path: Path) -> dict:
@@ -21,7 +26,7 @@ def load_schema_1(module_data: dict, module_path: Path) -> dict:
     dir_: str = module_path.name
 
     # Логирование
-    logger.trace(f"Загружаю данные модуля \"{dir_}\" по первой версии схемы.")
+    log.trace(f"Загружаю данные модуля \"{dir_}\" по первой версии схемы.")
 
     # # Получает данные модуля
     # В случае если данные модуля отсутствуют полностью - будут
@@ -43,6 +48,6 @@ def load_schema_1(module_data: dict, module_path: Path) -> dict:
         "version": data_module.get("version", "1.0.0")
     }
 
-    logger.trace("Данные модуля загружены.")  # Логирование
+    log.trace("Данные модуля загружены.")  # Логирование
 
     return data

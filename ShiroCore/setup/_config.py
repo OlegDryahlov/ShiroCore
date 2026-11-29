@@ -5,6 +5,9 @@ import config
 from utils.file import load_file
 
 
+# TODO: Разделить загрузку различных конфигураций на отдельные функции.
+
+
 def setup() -> None:
     """
     Загружает данные из файла конфигурации.
@@ -38,6 +41,10 @@ def setup() -> None:
     config.Logging.console = logging_config.get(
         "console",
         config.DefaultLogging.console
+    )
+    config.Logging.default_tag = logging_config.get(
+        "default_tag",
+        config.DefaultLogging.default_tag
     )
     config.Logging.file_path = config.App.path.joinpath(*log_files)
     config.Logging.format_ = logging_config.get(

@@ -8,11 +8,16 @@
 """
 
 from pathlib import Path
+from typing import Final
 
+from loguru import logger
 from rich import print
 
 from .input_bool import input_bool
 from utils.text import get_text
+
+
+log: Final = logger.bind(tag="BASEINPUTHANDLER")  # Настрока тега логирования
 
 
 def t(text: str) -> dict | str:
@@ -33,6 +38,12 @@ def input_file_path(message: str, unique_path: bool = False) -> Path:
     Returns:
         Path: Путь к файлу.
     """
+    # Логирование
+    if unique_path:
+        log.trace("Запрашиваю у пользователя путь к уникальному файлу.")
+    else:
+        log.trace("Запрашиваю у пользователя путь к файлу.")
+
     while True:
         # * Запрашиваем у пользователя ввод пути к файлу
         print(message, end="")
@@ -43,18 +54,30 @@ def input_file_path(message: str, unique_path: bool = False) -> Path:
 
             # * Файл по указанному пути ещё не существует
             if not file_path.exists():
+                logger.trace("Получен корректный путь к файлу.")  # Логирование
                 return file_path
+
+            log.trace("По указанному пути уже существует файл.")  # Логирование
 
             # * Файл уже существует - запрашиваем разрешение на перезапись
             print(t("error_unque"))
+
             if input_bool(t("error_unque_continue")):
+
+                # Логирование
+                logger.trace("Пользователь разрешил перезапись файла.")
+
                 return file_path
 
+            log.trace("Пользователь отклонил перезапись файла.")  # Логирование
             continue
 
         # * Не требуется уникальный путь и файл уже существует
         if file_path.is_file():
+            logger.trace("Получен корректный путь к файлу.")  # Логирование
             return file_path
+
+        logger.trace("По указанному пути файла не существует.")  # Логирование
 
         # * Ошибка - файл по указанному пути не существует (не уникальный путь)
         print(t("error"))

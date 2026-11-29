@@ -1,0 +1,9 @@
+banner = "[bold green][ Base Banner Default ][/bold green]"
+
+[delimiter]
+base = """[bold green]
+--------------------------------------------------------------------
+[/bold green]"""
+error = """[bold red]
+--------------------------------------------------------------------
+[/bold red]"""

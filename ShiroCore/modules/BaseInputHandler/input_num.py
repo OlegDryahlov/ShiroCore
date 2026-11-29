@@ -6,9 +6,18 @@
 указанного интервала).
 """
 
+from typing import Final
+
+from loguru import logger
 from rich import print
 
 from utils.text import get_text
+
+
+# TODO: Сделать проверку на тип, указанный в type_. Если указан не int или
+#       float - вызывать ошибку.
+
+log: Final = logger.bind(tag="BASEINPUTHANDLER")  # Настрока тега логирования
 
 
 def t(text: str) -> dict | str:
@@ -36,6 +45,15 @@ def input_num(
     Returns:
         float | int: Число указанного типа в пределах допустимого интервала.
     """
+    # Логирование
+    if type_ == int:
+        log.trace("Запрашиваю у пользователя ввод целого числа.")
+    else:
+        log.trace("Запрашиваю у пользователя ввод числа с плавающей точкой.")
+
+    # Логирование
+    log.trace(f"Число должно находиться на отрезке: [{max_num}; {max_num}].")
+
     while True:
         print(message, end="")
 
@@ -45,11 +63,17 @@ def input_num(
 
             # * Введённое число должно быть в пределах указанного интервала
             if min_num <= user_input <= max_num:
+                # Логирование
+                log.trace(f"Пользователь ввёл корректное число: {user_input}.")
                 return user_input
 
+            # Логирование
+            log.trace(f"Введённое число не лежит на отрезке: {user_input}.")
             print(t("error").format(max=max_num, min=min_num))
 
         # * Пользователь ввёл некорректный тип данных (строку или число с
         # * плавающей точкой, в случае, если было запрошено целое число)
         except ValueError:
+            # Логирование
+            log.trace("Пользователь ввёл некорректный тип данных.")
             print(t("error").format(max=max_num, min=min_num))

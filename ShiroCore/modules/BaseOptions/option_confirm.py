@@ -1,8 +1,14 @@
 """Функция запроса у пользователя подтверждение на продолжение действия."""
 
+from typing import Final
+
+from loguru import logger
 from rich import print
 
 from utils.text import get_text
+
+
+log: Final = logger.bind(tag="BASEOPTONS")  # Настрока тега логирования
 
 
 def t(text: str) -> dict | str:
@@ -17,10 +23,19 @@ def option_confirm() -> bool:
         bool: True, если пользователь ввёл "Y" или "y",
             в противном случае False.
     """
+    log.trace("Запрашиваю у пользователя подтверждение.")  # Логирование
+
     print(t("message"), end="")
 
     if input().lower().strip() == "y":
+
+        # Логирование
+        log.trace("Пользователь подтвердил продолжение действия (ввод \"Y\").")
+
         return True
+
+    # Логирование
+    log.trace("Пользователь отклонил продолжение действия (ввод \"N\").")
 
     print(t("interrupted"))
     return False

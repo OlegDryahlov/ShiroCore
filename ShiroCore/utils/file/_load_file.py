@@ -3,9 +3,15 @@
 import json
 from io import TextIOWrapper
 from pathlib import Path
+from typing import Final
 
 import tomli
 from loguru import logger
+
+
+# TODO: Переименовать load_file(...) в read_file(...)
+
+log: Final = logger.bind(tag="UTILS")  # Настрока тега логирования
 
 
 def load_file(file_path: Path) -> dict | str:
@@ -23,7 +29,7 @@ def load_file(file_path: Path) -> dict | str:
             str - для .txt;
             dict - для json, toml.
     """
-    logger.trace(f"Читаю данные файла: \"{file_path}\".")  # Логирование
+    log.trace(f"Читаю данные файла: \"{file_path}\".")  # Логирование
 
     # # Открывает файл для чтения
     file: TextIOWrapper = open(encoding="utf-8", file=file_path, mode="r")

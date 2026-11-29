@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "ShiroCore"
-version = "0.1.0"
+version = "1.0.1"
 description = ""
 authors = ["OlegDryahlov"]
 license = "MIT License"
