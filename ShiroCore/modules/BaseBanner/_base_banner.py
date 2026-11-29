@@ -5,7 +5,7 @@
 и / или сообщение об ошибке.
 """
 
-from typing import Final as Final
+from typing import Final
 
 from loguru import logger as logger
 from rich import print

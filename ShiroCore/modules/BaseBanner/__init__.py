@@ -4,7 +4,7 @@ from typing import Final as _Final
 
 from loguru import logger as _logger
 
-from .base_banner import BaseBanner  # noqa: F401
+from ._base_banner import BaseBanner  # noqa: F401
 
 
 _log: _Final = _logger.bind(tag="BASEBANNER")
