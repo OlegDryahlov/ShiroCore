@@ -3,9 +3,9 @@
 from typing import Final
 
 from loguru import logger
+from rich import print
 
 import config
-from modules import BaseOptions
 from modules.BaseBanner import BaseBanner
 from utils.text import get_text
 
@@ -36,4 +36,5 @@ class Handler:
         self.__banner.show(
             message=t("about.message").format(version=config.App.version)
         )
-        BaseOptions.option_continue()
+        print(t("about.continue"), end="")
+        input()

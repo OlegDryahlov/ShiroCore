@@ -12,6 +12,7 @@ option = "[bold green][{i}][/bold green] {button}"
 
 [about]
 button = "О ShiroCore"
+continue = "[blink green]Нажмите ENTER для продолжения...[/blink green]"
 message = """\
 ShiroCore - приложение, позволяющее объединять в себе различные
 модули и создавать мощные конфигурации для различных задач.
