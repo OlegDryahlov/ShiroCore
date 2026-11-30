@@ -1,8 +1,0 @@
-[module]
-name = "BaseInputHandler"
-type = "utils"
-version = "1.0.0"
-
-
-[schema]
-version = 1
