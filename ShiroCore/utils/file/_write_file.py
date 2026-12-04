@@ -1,5 +1,6 @@
 """Функция для записи данных в файлы различного типа."""
 
+import configparser
 import json
 from io import TextIOWrapper
 from pathlib import Path
@@ -31,7 +32,14 @@ def write_file(file_data: Any, file_path: Path, mode: str = "w") -> None:
     match file_ext:
 
         case "json":
-            json.dumps(file_data, ensure_ascii=False, indent=4)
+            json.dump(file_data, file, ensure_ascii=False, indent=4)
+
+        case "ini":
+            config: configparser.ConfigParser = configparser.ConfigParser(
+                interpolation=None
+            )
+            config.read_dict(file_data)
+            config.write(file)
 
         case "toml":
             file.write(tomli_w.dumps(file_data))

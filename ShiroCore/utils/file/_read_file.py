@@ -1,5 +1,6 @@
 """Загружает текстовые файлы и файлы конфигурации."""
 
+import configparser
 import json
 from io import TextIOWrapper
 from pathlib import Path
@@ -16,8 +17,8 @@ def read_file(file_path: Path) -> dict | str:
     """
     Загружает данные из файла по переданному пути.
 
-    Поддерживает следующие типы файлов: json, toml, txt. В случае если будет
-    указан иной тип файла - файл будет обработан как txt.
+    Поддерживает следующие типы файлов: json, ini, toml, txt.
+    Если указан иной тип файла, файл будет обработан как txt.
 
     Args:
         file_path (Path): Путь к файлу.
@@ -25,7 +26,7 @@ def read_file(file_path: Path) -> dict | str:
     Returns:
         dict | str: Возвращает ожидаемый тип данных.
             str - для .txt;
-            dict - для json, toml.
+            dict - для json, ini и toml.
     """
     log.trace(f"Читаю данные файла: \"{file_path}\".")  # Логирование
 
@@ -38,6 +39,14 @@ def read_file(file_path: Path) -> dict | str:
 
         case "json":
             file_data: dict = json.load(file)
+
+        case "ini":
+            config: configparser.ConfigParser = configparser.ConfigParser()
+            config.read_file(file)
+            file_data: dict = {
+                i: dict(config[i])
+                for i in config.sections()
+            }
 
         case "toml":
             file_data: dict = tomli.loads(file.read())
